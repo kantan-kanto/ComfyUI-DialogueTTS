@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 import folder_paths
+import torch
 from comfy_api.latest import io
 
 from .dialogue import (
@@ -28,6 +29,14 @@ REF_AND_CAPTION_ERROR = (
     "ref_audio and voice_caption cannot be used together. "
     "Set ref_audio to 'none' or clear voice_caption."
 )
+
+
+def _available_v5_devices():
+    """The v2 devices plus Intel GPUs, which only v5 supports. The preferred one is first."""
+    devices = _available_devices()
+    if hasattr(torch, "xpu") and torch.xpu.is_available():
+        devices.insert(devices.index("cpu"), "xpu")
+    return devices
 
 
 def _sampling_inputs():
@@ -69,7 +78,7 @@ def _build_sampling_request(*, text, seed, voice, style=None, seconds=None, **sa
 class IrodoriTTS_v5ModelLoader(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        devices = _available_devices()
+        devices = _available_v5_devices()
         return io.Schema(
             node_id="IrodoriTTS-v5ModelLoader",
             display_name="IrodoriTTS-v5 Model Loader",
@@ -77,9 +86,9 @@ class IrodoriTTS_v5ModelLoader(io.ComfyNode):
             inputs=[
                 io.Combo.Input("model_name", options=folder_paths.get_filename_list("checkpoints")),
                 io.Combo.Input("model_device", options=devices),
-                io.Combo.Input("model_precision", options=PRECISIONS, tooltip="fp16 requires CUDA"),
+                io.Combo.Input("model_precision", options=PRECISIONS, tooltip="bf16 requires CUDA or XPU, fp16 requires CUDA"),
                 io.Combo.Input("codec_device", options=devices),
-                io.Combo.Input("codec_precision", options=PRECISIONS, tooltip="fp16 requires CUDA"),
+                io.Combo.Input("codec_precision", options=PRECISIONS, tooltip="bf16 requires CUDA or XPU, fp16 requires CUDA"),
                 io.Boolean.Input("enable_watermark", default=False, tooltip="Requires the optional silentcipher package"),
             ],
             outputs=[IO_IRODORI_V5_MODEL.Output(display_name="irodori_v5_model")],
