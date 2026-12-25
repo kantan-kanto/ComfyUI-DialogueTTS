@@ -5,7 +5,7 @@ from functools import cache
 
 import torch
 
-from ..flash import FLASH_DTYPES, disabled, is_blackwell
+from ..flash import FLASH_DTYPES, is_blackwell
 
 
 @cache
@@ -22,7 +22,7 @@ def load():
 
 
 def usable(device: torch.device, dtype: torch.dtype) -> bool:
-    return dtype in FLASH_DTYPES and is_blackwell(device) and not disabled() and load() is not None
+    return dtype in FLASH_DTYPES and is_blackwell(device) and load() is not None
 
 
 def varlen(q, k, v, cu_q=None, cu_k=None, max_q=None, max_k=None, **kwargs):

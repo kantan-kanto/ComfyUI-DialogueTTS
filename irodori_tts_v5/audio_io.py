@@ -5,21 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import torch
-import torchaudio
 
-
-def load_audio(path: str | Path) -> tuple[torch.Tensor, int]:
-    """Read an audio file as ``(waveform (channels, samples) float32, sample rate in Hz)``."""
-    try:
-        return torchaudio.load(str(path))
-    except RuntimeError:
-        # torchaudio has no usable backend for this file; soundfile reads common formats.
-        import soundfile as sf
-
-        data, sample_rate = sf.read(str(path), dtype="float32")
-        wav = torch.from_numpy(data)
-        wav = wav.unsqueeze(0) if wav.ndim == 1 else wav.T
-        return wav, sample_rate
+from ..audio_files import load_audio, save_audio  # noqa: F401
 
 
 def save_wav(path: str | Path, audio: torch.Tensor, sample_rate: int) -> Path:
@@ -27,14 +14,7 @@ def save_wav(path: str | Path, audio: torch.Tensor, sample_rate: int) -> Path:
     path."""
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    audio_cpu = audio.detach().to(device="cpu", dtype=torch.float32)
-    try:
-        torchaudio.save(str(out_path), audio_cpu, sample_rate)
-    except RuntimeError:
-        import soundfile as sf
-
-        audio_np = audio_cpu.squeeze(0).numpy() if audio_cpu.shape[0] == 1 else audio_cpu.T.numpy()
-        sf.write(str(out_path), audio_np, sample_rate)
+    save_audio(out_path, audio, sample_rate)
     return out_path
 
 

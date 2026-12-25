@@ -408,7 +408,7 @@ def sample_euler_meanflow(
     step = None
     if velocity_graphs is not None and use_context_kv_cache:
         table = velocity_graphs.modulations(schedule, (num_steps,))
-        step = velocity_graphs.bind(conditions, latent_mask)
+        step = velocity_graphs.prepare(conditions, latent_mask)
     else:
         context_kv = model.project_context(conditions) if use_context_kv_cache else None
 

@@ -1,14 +1,8 @@
-"""Device and environment checks for the FlashAttention backends."""
-
-import os
+"""Device checks for the FlashAttention backends."""
 
 import torch
 
 FLASH_DTYPES = (torch.float16, torch.bfloat16)
-
-
-def disabled() -> bool:
-    return os.environ.get("IRODORI_ATTENTION_BACKEND", "").strip().lower() == "sdpa"
 
 
 def prefer_flash_attention(device: torch.device) -> bool:

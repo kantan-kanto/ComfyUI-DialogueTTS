@@ -11,10 +11,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import torch
-import torchaudio
 from safetensors import safe_open
 from safetensors.torch import load_file as load_safetensors_file
 
+from ..audio_files import load_audio, save_audio
 from .codec import DACVAECodec, patchify_latent, unpatchify_latent
 from .config import ModelConfig
 from .lora import checkpoint_state_uses_lora
@@ -557,7 +557,7 @@ class InferenceRuntime:
             ).unsqueeze(0)
             ref_latent = ref_latent.to(dtype=runtime_dtype)
         else:
-            wav, sr = _load_audio(req.ref_wav)
+            wav, sr = load_audio(req.ref_wav)
             if req.max_ref_seconds is not None and req.max_ref_seconds > 0:
                 max_ref_samples = max(1, int(float(req.max_ref_seconds) * float(sr)))
                 if wav.shape[1] > max_ref_samples:
@@ -930,28 +930,8 @@ def clear_cached_runtime() -> None:
         runtime.unload()
 
 
-def _load_audio(path: str | Path) -> tuple[torch.Tensor, int]:
-    try:
-        return torchaudio.load(str(path))
-    except RuntimeError:
-        import soundfile as sf
-
-        data, sr = sf.read(str(path), dtype="float32")
-        wav = torch.from_numpy(data)
-        if wav.ndim == 1:
-            wav = wav.unsqueeze(0)
-        else:
-            wav = wav.T
-        return wav, sr
-
-
 def save_wav(path: str | Path, audio: torch.Tensor, sample_rate: int) -> Path:
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        torchaudio.save(str(out_path), audio, sample_rate)
-    except RuntimeError:
-        import soundfile as sf
-
-        sf.write(str(out_path), audio.squeeze(0).numpy(), sample_rate)
+    save_audio(out_path, audio, sample_rate)
     return out_path

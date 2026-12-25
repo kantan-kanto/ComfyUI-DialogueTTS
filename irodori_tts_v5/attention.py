@@ -10,21 +10,16 @@ All helpers take tensors in (B, S, H, D) layout.
 Invariant: key-padding masks passed here are prefix-contiguous (right padding).
 The FA3 ``seqused`` path relies on that invariant; callers must not pass masks
 with holes.
-
-Set ``IRODORI_ATTENTION_BACKEND=sdpa`` to disable external FlashAttention kernels.
-Set ``IRODORI_SDPA_CUDNN=0`` to drop cuDNN from the SDPA priority.
 """
 
 from __future__ import annotations
-
-import os
 
 import torch
 import torch.nn.functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from .kernels import fa2, fa3, fa4
-from .kernels.flash import FLASH_DTYPES, disabled, is_blackwell
+from .kernels.flash import FLASH_DTYPES, is_blackwell
 
 # cuDNN handles bool-masked SDPA well on Ampere+; keep the standard fallbacks
 # behind it for shapes/dtypes it rejects.
@@ -33,13 +28,6 @@ _SDPA_PRIORITY = [
     SDPBackend.EFFICIENT_ATTENTION,
     SDPBackend.MATH,
 ]
-
-
-def _sdpa_priority() -> list[SDPBackend]:
-    # cuDNN builds an execution plan per new shape, which dominates variable-length inference.
-    if os.environ.get("IRODORI_SDPA_CUDNN", "").strip() == "0":
-        return _SDPA_PRIORITY[1:]
-    return _SDPA_PRIORITY
 
 
 def _sdpa(
@@ -67,7 +55,7 @@ def masked_sdpa(
     """SDPA in (B, S, H, D) layout with the masked-attention backend priority."""
     if attn_mask is None or not q.is_cuda:
         return _sdpa(q, k, v, attn_mask)
-    with sdpa_kernel(_sdpa_priority(), set_priority=True):
+    with sdpa_kernel(_SDPA_PRIORITY, set_priority=True):
         return _sdpa(q, k, v, attn_mask)
 
 
@@ -94,7 +82,6 @@ def prefix_key_mask_attention(
         and q.dtype == k.dtype == v.dtype
         and q.dtype in FLASH_DTYPES
         and is_blackwell(q.device)
-        and not disabled()
     ):
         lengths = key_mask.sum(dim=1, dtype=torch.int32)
         padding = ~key_mask[:, :, None, None]

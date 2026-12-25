@@ -83,7 +83,7 @@ class PretrainedTextTokenizer:
         except ImportError as exc:
             raise RuntimeError(
                 "transformers is required for pretrained text tokenization. "
-                "Install with `pip install transformers sentencepiece`."
+                "Install with `pip install transformers`."
             ) from exc
 
         tokenizer_kwargs = {

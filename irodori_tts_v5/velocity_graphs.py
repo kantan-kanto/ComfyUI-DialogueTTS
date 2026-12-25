@@ -695,7 +695,7 @@ class VelocityGraphs:
             self.schedule = schedule
         return self.table
 
-    def bind(
+    def prepare(
         self,
         conditions: Conditions,
         mask: torch.Tensor,

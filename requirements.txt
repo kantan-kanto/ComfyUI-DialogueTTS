@@ -4,8 +4,6 @@
 # This wrapper does not automatically download the main Irodori-TTS checkpoint.
 
 dacvae @ git+https://github.com/facebookresearch/dacvae
-torchcodec>=0.10.0
-transformers>=4.48,<5
-sentencepiece>=0.1.99
+transformers>=4.48,!=5.0.*
 soundfile>=0.12.0
 

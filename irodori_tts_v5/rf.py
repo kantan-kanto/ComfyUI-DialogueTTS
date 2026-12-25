@@ -455,7 +455,7 @@ def sample_euler_rf_cfg(
         def evaluate(name, x, modulation, mask):
             nonlocal phase, velocity
             if phase != name:
-                velocity = velocity_graphs.bind(
+                velocity = velocity_graphs.prepare(
                     bundles[name], mask, shared_rows=shared_rows, tag_rows=tag_sizes.get(name, 0)
                 )
                 phase = name

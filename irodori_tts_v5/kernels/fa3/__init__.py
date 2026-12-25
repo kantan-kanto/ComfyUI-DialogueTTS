@@ -2,7 +2,7 @@
 
 import torch
 
-from ..flash import FLASH_DTYPES, disabled
+from ..flash import FLASH_DTYPES
 
 try:  # optional dependency: flash_attn_3 prebuilt wheel installs this module
     from flash_attn_interface import flash_attn_varlen_func as _varlen_func
@@ -42,7 +42,7 @@ def _device_ok(device: torch.device) -> bool:
 def usable(device: torch.device, dtype: torch.dtype) -> bool:
     """Whether the FlashAttention-3 varlen kernel can run for this device and dtype."""
     return (
-        _varlen_func is not None and not disabled() and dtype in FLASH_DTYPES and _device_ok(device)
+        _varlen_func is not None and dtype in FLASH_DTYPES and _device_ok(device)
     )
 
 

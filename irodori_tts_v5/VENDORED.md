@@ -23,3 +23,8 @@ Apply these again when updating to a newer upstream commit.
   named in `tokenizer_config.json` exists only in transformers 5; never downloads
 - `devices.py`: `supports_triton_kernels` returns False
 - `inference_runtime.py`: `RuntimeKey.enable_watermark`
+- `audio_io.py`: audio files go through `../audio_files.py`, which works without torchcodec
+- `attention.py`, `kernels/`: no `IRODORI_ATTENTION_BACKEND` and `IRODORI_SDPA_CUDNN`
+  environment variables
+- `velocity_graphs.py`, `rf.py`, `meanflow.py`: `bind` of the velocity graphs is named
+  `prepare`, because the Comfy Registry scan takes `.bind(` for network code

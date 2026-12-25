@@ -1,13 +1,11 @@
 [project]
 name = "comfyui-dialoguetts"
 description = "Speaker-tagged dialogue TTS nodes for ComfyUI. Provides IrodoriTTS-v2 and Irodori-TTS v5 backends for generating two-character dialogue audio from dialogue_segments_json."
-version = "0.3.1"
+version = "0.3.2"
 license = {file = "LICENSE"}
 dependencies = [
   "dacvae @ git+https://github.com/facebookresearch/dacvae",
-  "torchcodec>=0.10.0",
-  "transformers>=4.48,<5",
-  "sentencepiece>=0.1.99",
+  "transformers>=4.48,!=5.0.*",
   "soundfile>=0.12.0",
 ]
 
