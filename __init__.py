@@ -1,7 +1,7 @@
 from typing_extensions import override
 from comfy_api.latest import ComfyExtension
 
-from . import nodes
+from . import nodes, nodes_v5
 
 class Extension(ComfyExtension):
     @override
@@ -14,6 +14,10 @@ class Extension(ComfyExtension):
             nodes.IrodoriTTS_v2Sampler, 
             nodes.IrodoriTTS_v2DialogueTTS,
             nodes.IrodoriTTS_v2EmojiSelector, 
+            nodes_v5.IrodoriTTS_v5ModelLoader,
+            nodes_v5.IrodoriTTS_v5Voice,
+            nodes_v5.IrodoriTTS_v5Sampler,
+            nodes_v5.IrodoriTTS_v5DialogueTTS,
         ]
 
 

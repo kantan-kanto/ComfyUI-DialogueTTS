@@ -2,7 +2,8 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const CLASS_NAMES = [
-    "IrodoriTTS-v2ReferenceAudio"
+    "IrodoriTTS-v2ReferenceAudio",
+    "IrodoriTTS-v5Voice",
 ];
 
 const ACCEPT_EXTS = [
@@ -34,7 +35,12 @@ const extension = {
 
             // オーディオのソースを更新するヘルパー関数
             const updateAudioSrc = (filename) => {
-                if (!filename) return;
+                // v5 の "none" は参照音声なし
+                if (!filename || filename === "none") {
+                    audioEl.removeAttribute("src");
+                    audioEl.load();
+                    return;
+                }
                 
                 // プレビュー用のURLを生成 (/view APIを使用)
                 // type=input は inputフォルダを参照します
