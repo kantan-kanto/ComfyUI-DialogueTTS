@@ -23,10 +23,8 @@ dialogue_segments_json
   -> combined_audio
 ```
 
-このリポジトリは当初、元プロジェクト
-[ComfyUI_IrodoriTTS_Wrapper](https://github.com/jupo-ai/ComfyUI_IrodoriTTS_Wrapper)
-が IrodoriTTS-v2 に未対応だった時期に作成した非公式 v2 fork でした。
-現在は元プロジェクトも v2 に対応しています。
+このリポジトリは当初、jupo-ai氏の ComfyUI_IrodoriTTS_Wrapper が IrodoriTTS-v2 に未対応だった時期に
+作成した非公式 v2 fork でした。元のリポジトリは現在公開されていません。
 
 本リポジトリでは、通常のIrodoriTTS-v2 wrapper機能に加えて、**LLM同士の会話や手書き台本を2キャラクター音声に変換する**
 Dialogue TTS ワークフローを主目的として提供します。
@@ -428,13 +426,15 @@ ComfyUI/models/vae/Semantic-DACVAE-Japanese-32dim-weights.pth
 
 ## License And Acknowledgements
 
-This repository is based on
-[ComfyUI_IrodoriTTS_Wrapper](https://github.com/jupo-ai/ComfyUI_IrodoriTTS_Wrapper).
+This repository is based on ComfyUI_IrodoriTTS_Wrapper by jupo-ai.
 The original copyright notice and MIT License are preserved in `LICENSE`.
 
 Original project:
 
-- Repository: https://github.com/jupo-ai/ComfyUI_IrodoriTTS_Wrapper
+- Original author: [jupo-ai](https://github.com/jupo-ai)
+- The original repository is no longer available. Its commit history is preserved in this repository and in
+  [gazai-io/ComfyUI_IrodoriTTS_Wrapper](https://github.com/gazai-io/ComfyUI_IrodoriTTS_Wrapper/tree/27f1cb2),
+  which is developed separately.
 - Copyright (c) 2026 jupo-ai
 - License: MIT License
 
