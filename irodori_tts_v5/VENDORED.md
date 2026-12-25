@@ -27,4 +27,4 @@ Apply these again when updating to a newer upstream commit.
 - `attention.py`, `kernels/`: no `IRODORI_ATTENTION_BACKEND` and `IRODORI_SDPA_CUDNN`
   environment variables
 - `velocity_graphs.py`, `rf.py`, `meanflow.py`: `bind` of the velocity graphs is named
-  `prepare`, because the Comfy Registry scan takes `.bind(` for network code
+  `prepare`, because the Comfy Registry scan takes a `bind` call for network code
